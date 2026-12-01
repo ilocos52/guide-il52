@@ -168,11 +168,16 @@
   $("#lbx").addEventListener("click", closeLb);
   lbp.addEventListener("click", () => go(-1));
   lbnx.addEventListener("click", () => go(1));
-  let tx = null;
-  lbsc.addEventListener("touchstart", e => { tx = e.touches.length === 1 && !lbsc.classList.contains("zoom") ? e.touches[0].clientX : null; }, { passive: true });
+  let tx = null, ty = null, top0 = false;
+  lbsc.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1) { tx = ty = null; return; }
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; top0 = lbsc.scrollTop <= 0;
+  }, { passive: true });
   lbsc.addEventListener("touchend", e => {
-    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = ty = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);      // 좌우 밀기: 이전/다음 장
+    else if (dy > 90 && top0 && dy > Math.abs(dx) * 1.5) closeLb();                      // 맨 위에서 아래로 밀기: 닫기
   });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") closeLb();
