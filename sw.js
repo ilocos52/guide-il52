@@ -1,8 +1,7 @@
 // 오프라인 캐시 — 선교지에서 인터넷이 약해도 열리도록 전부 미리 저장합니다.
-const V = "ilocos52-v1";
+const V = "ilocos52-v2";
 const CORE = ["./", "index.html", "style.css", "data.js", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
-const IMGS = ["map","nagsurot1","nagsurot2","farola1","farola2","farola3","malengleng1","malengleng2",
-  "pg07","pg08","pg09","pg10","pg11","pg12","pg13","pg14","pg15","pg18","pg19","pg20b","pg21","pg22","pg23","pg24","pg28","pg29","pg30"].map(n => `img/${n}.jpg`);
+const IMGS = ["map","nagsurot1","nagsurot2","farola1","farola2","farola3","malengleng1","malengleng2","s07a","s07b","s07c","s09a","s09b","s11a","s11b","s12b","s13a","s13b","s13c","pg08","pg10","pg12","pg14","pg15","pg18","pg19","pg20b","pg22","pg23","pg24","pg28","pg29","pg30"].map(n => `img/${n}.jpg`);
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll([...CORE, ...IMGS])).then(() => self.skipWaiting()));

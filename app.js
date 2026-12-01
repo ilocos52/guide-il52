@@ -126,7 +126,7 @@
   renderPhrases();
 
   /* ---------- worship ---------- */
-  $("#wSongs").innerHTML = `<p class="note">책자의 악보·가사 페이지입니다. 누르면 크게 볼 수 있어요.</p>` + SONGS.map(s => `
+  $("#wSongs").innerHTML = `<article class="prayer"><div class="pk">주기도문 · p.${PRAYER.p}</div><h3>${esc(PRAYER.t)}</h3><p class="ps">${esc(PRAYER.sub)}</p>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">책자의 악보·가사 페이지입니다. 누르면 크게 볼 수 있어요.</p>` + SONGS.map(s => `
     <button class="song" data-src="${s.img}"><div class="no">${String(s.p).padStart(2, "0")}</div>
     <div class="ti"><b>${esc(s.t[0])}</b>${s.t.length > 1 ? `<span>${esc(s.t.slice(1).join(" · "))}</span>` : ""}</div>${s.score ? `<span class="sc">악보</span>` : ""}</button>`).join("");
   const imgList = a => a.map(v => `<button class="imgcard" data-src="${v.img}"><img src="${v.img}" alt="${esc(v.t)}" loading="lazy"><figcaption>${esc(v.t)}<span>${v.d}</span></figcaption></button>`).join("");
