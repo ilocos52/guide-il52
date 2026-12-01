@@ -6,6 +6,7 @@ const TRIP = {
 };
 
 const TEAM = [
+  ["조이환 장로님","CHO IHWAN"],
   ["유병돈","YU BYEONGDON"],["송영희","SONG YEONGHUI"],["백운모","BAEK UNMO"],["강형미","KANG HYEONGMI"],
   ["송차순","SONG CHASOON"],["이경옥","LEE GYEONGOCK"],["이경자","LEE KYUNG JA"],["유재연","YU JAEYON"],
   ["강주화","KANG JU HWA"],["최서연","CHOI SEOYEON"],["이정우","LEE JUNGWOO"],["이지영","LEE JIYOUNG"],
@@ -40,14 +41,14 @@ const DAYS = [
       {k:"church", t:"봉헌", p:"마렝렝교회 (Malengleng)", m:"11km · 20분 · 저녁 봉헌"},
       {k:"stay", t:"숙박", p:"Aloha Nui", m:"24km · 30분"}
     ]},
-  { d:"2026-12-10", n:"12.10", w:"목", title:"파롤라 봉헌 · 마랑 비치", sub:"파롤라 → 마랑",
+  { d:"2026-12-10", n:"12.10", w:"목", title:"파롤라 봉헌 · 미란드 비치", sub:"파롤라 → 미란드",
     swim:true, lunch:"봉헌", dinner:"호텔",
     items:[
       {k:"meet", t:"아침", p:"경건회 (Meeting)", m:""},
       {k:"church", t:"봉헌", p:"파롤라교회 (Farola)", m:"27km · 30분 · 점심 봉헌"},
       {k:"move", t:"이동", p:"85km · 2시간 10분", m:""},
-      {k:"beach", t:"오후", p:"마랑 비치 (Marang Beach)", m:""},
-      {k:"stay", t:"숙박", p:"Marang Beach Hotel", m:"호텔에서 저녁"}
+      {k:"beach", t:"오후", p:"미란드 비치 (Marand Beach)", m:""},
+      {k:"stay", t:"숙박", p:"Marand Beach Hotel", m:"호텔에서 저녁"}
     ]},
   { d:"2026-12-11", n:"12.11", w:"금", title:"방문 · 쇼핑 · 귀국길", sub:"모가페이스 → 클락",
     swim:false, lunch:"방문", dinner:"방문",
