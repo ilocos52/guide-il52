@@ -1,0 +1,20 @@
+// 오프라인 캐시 — 선교지에서 인터넷이 약해도 열리도록 전부 미리 저장합니다.
+const V = "ilocos52-v1";
+const CORE = ["./", "index.html", "style.css", "data.js", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
+const IMGS = ["map","nagsurot1","nagsurot2","farola1","farola2","farola3","malengleng1","malengleng2",
+  "pg07","pg08","pg09","pg10","pg11","pg12","pg13","pg14","pg15","pg18","pg19","pg20b","pg21","pg22","pg23","pg24","pg28","pg29","pg30"].map(n => `img/${n}.jpg`);
+
+self.addEventListener("install", e => {
+  e.waitUntil(caches.open(V).then(c => c.addAll([...CORE, ...IMGS])).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", e => {
+  if (e.request.method !== "GET") return;
+  e.respondWith(
+    caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(r => {
+      const copy = r.clone(); caches.open(V).then(c => c.put(e.request, copy)); return r;
+    }).catch(() => caches.match("index.html")))
+  );
+});
