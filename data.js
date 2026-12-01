@@ -260,7 +260,7 @@ const VERSES = [
 ];
 
 const TIPS = [
-  { img:"img/pg30.jpg", t:"일반 상식 (1)", d:"p.30" },
-  { img:"img/pg29.jpg", t:"일반 상식 (2)", d:"p.29" },
-  { img:"img/pg28.jpg", t:"일반 상식 (3) 건강", d:"p.28" }
+  { img:"img/pg30.jpg", alt:"상식" },
+  { img:"img/pg29.jpg", alt:"상식" },
+  { img:"img/pg28.jpg", alt:"상식" }
 ];
