@@ -198,7 +198,7 @@ h2.sec small{font-weight:500;letter-spacing:0;text-transform:none;margin-left:6p
 
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(5,12,18,.94);display:flex;flex-direction:column}
-.lb-sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:grid;place-items:center;padding:56px 0 30px}
+.lb-sc{grid-template-columns:minmax(0,1fr);flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:grid;place-items:center;padding:56px 0 30px}
 .lb-sc img{width:100%;max-width:900px;height:auto;cursor:zoom-in;transition:width .2s}
 .lb-sc.zoom{place-items:start}
 .lb-sc.zoom img{width:230%;max-width:none;cursor:zoom-out}
