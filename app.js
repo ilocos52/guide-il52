@@ -152,7 +152,7 @@
   function show() {
     lbimg.src = slides[si]; lbsc.classList.remove("zoom"); lbsc.scrollTo(0, 0);
     const m = slides.length > 1;
-    lbn.hidden = lbp.hidden = lbnx.hidden = !m;
+    lbn.hidden = lbp.hidden = lbnx.hidden = $("#lbt").hidden = !m;
     lbn.textContent = (si + 1) + " / " + slides.length;
     lbp.disabled = si === 0; lbnx.disabled = si === slides.length - 1;
   }
@@ -168,7 +168,6 @@
   $("#lbx").addEventListener("click", closeLb);
   lbp.addEventListener("click", () => go(-1));
   lbnx.addEventListener("click", () => go(1));
-  lbimg.addEventListener("click", () => lbsc.classList.toggle("zoom"));
   let tx = null;
   lbsc.addEventListener("touchstart", e => { tx = e.touches.length === 1 && !lbsc.classList.contains("zoom") ? e.touches[0].clientX : null; }, { passive: true });
   lbsc.addEventListener("touchend", e => {
