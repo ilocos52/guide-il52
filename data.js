@@ -255,8 +255,8 @@ const SONGS = [
 ];
 
 const VERSES = [
-  { img:"img/pg10.jpg", t:"선교 관련 성경구절", d:"p.10" },
-  { img:"img/pg15.jpg", t:"죽고 사는 성경구절", d:"p.15" }
+  { img:"img/pg10.jpg", alt:"성경구절" },
+  { img:"img/pg15.jpg", alt:"성경구절" }
 ];
 
 const TIPS = [

@@ -135,8 +135,8 @@
   $("#wSongs").innerHTML = `<article class="prayer"><h3>${esc(PRAYER.t)}</h3>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">가나다순 · 누르면 악보·가사가 크게 보여요.</p>` + songsSorted.map((s, i) => `
     <button class="song" data-src="${s.img}"><div class="no">${i + 1}</div>
     <div class="ti"><b>${esc(s.t[0])}</b>${s.t.length > 1 ? `<span>${esc(s.t.slice(1).join(" · "))}</span>` : ""}</div>${s.score ? `<span class="sc">악보</span>` : ""}</button>`).join("");
-  const imgList = a => a.map(v => `<button class="imgcard" data-src="${v.img}"><img src="${v.img}" alt="${esc(v.t)}" loading="lazy"><figcaption>${esc(v.t)}<span>${v.d}</span></figcaption></button>`).join("");
-  $("#wVerses").innerHTML = `<p class="note">선교 관련 구절과 죽고 사는 구절 — 누르면 확대됩니다.</p>` + imgList(VERSES);
+  const imgList = a => a.map(v => `<button class="imgcard" data-src="${v.img}"><img src="${v.img}" alt="${esc(v.t || v.alt || "")}" loading="lazy">${v.t ? `<figcaption>${esc(v.t)}<span>${v.d || ""}</span></figcaption>` : ""}</button>`).join("");
+  $("#wVerses").innerHTML = `<p class="note">누르면 크게 볼 수 있어요.</p>` + imgList(VERSES);
   $("#wTips").innerHTML = `<p class="note">여행 중 알아두면 좋은 상식 모음입니다.</p>` + imgList(TIPS);
   $("#seg").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
