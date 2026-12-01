@@ -132,7 +132,7 @@
     if (ka !== kb) return ka ? -1 : 1;           // 한글 제목 먼저, 영문 제목은 뒤에
     return a.t[0].localeCompare(b.t[0], ka ? "ko" : "en");
   });
-  $("#wSongs").innerHTML = `<article class="prayer"><h3>${esc(PRAYER.t)}</h3>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">가나다순 · 누르면 악보가 크게 보여요.</p>` + songsSorted.map((s, i) => `
+  $("#wSongs").innerHTML = `<article class="prayer"><h3>${esc(PRAYER.t)}</h3>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">가나다순 · 누르면 악보·가사가 크게 보여요.</p>` + songsSorted.map((s, i) => `
     <button class="song" data-song="${i}"><div class="no">${i + 1}</div>
     <div class="ti"><b>${esc(s.t[0])}</b>${s.t.length > 1 ? `<span>${esc(s.t.slice(1).join(" · "))}</span>` : ""}</div>${s.imgs ? `<span class="sc">${s.imgs.length}장</span>` : s.score ? `<span class="sc">악보</span>` : ""}</button>`).join("");
   const imgList = a => a.map(v => `<button class="imgcard" data-src="${v.img}"><img src="${v.img}" alt="${esc(v.t || v.alt || "")}" loading="lazy">${v.t ? `<figcaption>${esc(v.t)}<span>${v.d || ""}</span></figcaption>` : ""}</button>`).join("");
