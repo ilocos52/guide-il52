@@ -1,5 +1,5 @@
 // 오프라인 캐시 — 선교지에서 인터넷이 약해도 열리도록 전부 미리 저장합니다.
-const V = "ilocos52-v6";
+const V = "ilocos52-v7";
 const CORE = ["./", "index.html", "style.css", "data.js", "app.js", "manifest.json", "icons/icon-192.png", "icons/icon-512.png"];
 const IMGS = ["map","nagsurot1","nagsurot2","farola1","farola2","farola3","malengleng1","malengleng2","s07a","s07b","s07c","s09a","s09b","s11a","s11b","s12b","s13a","s13b","s13c","s08a","s08b","pg10","pg12","pg14","pg15","pg18","pg19","pg20b","pg22","pg23","pg24","pg28","pg29","pg30"].map(n => `img/${n}.jpg`);
 

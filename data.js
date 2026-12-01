@@ -6,12 +6,12 @@ const TRIP = {
 };
 
 const TEAM = [
-  ["조이환 장로님","CHO IHWAN"],
-  ["유병돈","YU BYEONGDON"],["송영희","SONG YEONGHUI"],["백운모","BAEK UNMO"],["강형미","KANG HYEONGMI"],
+  ["유병돈","YU BYEONGDON"],["송영희","SONG YEONGHUI"],["백운모","BAEG UNMO"],["강형미","KANG HYEONGMI"],
   ["송차순","SONG CHASOON"],["이경옥","LEE GYEONGOCK"],["이경자","LEE KYUNG JA"],["유재연","YU JAEYON"],
   ["강주화","KANG JU HWA"],["최서연","CHOI SEOYEON"],["이정우","LEE JUNGWOO"],["이지영","LEE JIYOUNG"],
-  ["박승섭","PARK SUNGSOUB"],["권오승","KWON OSEUNG"],["박노철","PARK NOH CHOL"],["조리","JORIE"],
-  ["김인곤","KIM INKON"],["리토","LITO"],["마이","MHAIE"],["크리스틴","CHRISTINE"]
+  ["박승섭","PARK SUNGSOUB"],["권오승","KWON OSEUNG"],["김인곤","KIM INKON"],["조이환","CHO LEEHWAN"],
+  ["박노철","PARK NOH CHOL"],["조리","JORIE"],["마이","MHAIE"],["크리스틴","CHRISTINE"],
+  ["리토","LITO"]
 ];
 
 /* 일정: t = 시각/구간, p = 장소, m = 이동(거리·시간), k = 유형(fly|church|beach|meal|move|stay|shop|meet) */
