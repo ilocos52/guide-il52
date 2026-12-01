@@ -232,27 +232,27 @@ const PRAYER = {
 
 /* 찬양 — 가사·악보는 책자 페이지 이미지로 제공 (곡별 개별 항목) */
 const SONGS = [
-  { p:7,  img:"img/s07a.jpg", t:["하나님의 은혜"] },
-  { p:7,  img:"img/s07b.jpg", t:["마지막 날에"] },
-  { p:7,  img:"img/s07c.jpg", t:["내가 주인 삼은 모든 것 내려놓고"] },
-  { p:8,  img:"img/s08a.jpg", t:["청산은 깊어 좋아라"] },
-  { p:8,  img:"img/s08b.jpg", t:["내 맘의 강물"] },
-  { p:9,  img:"img/s09a.jpg", t:["You raise me up"] },
-  { p:9,  img:"img/s09b.jpg", t:["첫사랑"] },
-  { p:11, img:"img/s11a.jpg", t:["그 시간에 기댄 우리"] },
-  { p:11, img:"img/s11b.jpg", t:["은혜"] },
-  { p:12, img:"img/pg12.jpg", t:["주님 다시 오실 때까지"] },
-  { p:13, img:"img/s13a.jpg", t:["온 세상 위하여"] },
-  { p:13, img:"img/s13b.jpg", t:["우리 함께 기도해"] },
-  { p:13, img:"img/s13c.jpg", t:["마중"] },
-  { p:14, img:"img/pg14.jpg", t:["아버지 당신의 마음이"], score:true },
-  { p:18, img:"img/pg18.jpg", t:["피난처 되시는 주 예수"], score:true },
-  { p:19, img:"img/pg19.jpg", t:["Goodness of God"] },
-  { p:20, img:"img/pg20b.jpg", t:["Give Thanks (거룩하신 하나님)"] },
-  { p:21, img:"img/s12b.jpg", t:["Still · 주 품에 품으소서"] },
-  { p:22, img:"img/pg22.jpg", t:["One Thousand Reasons · 송축해 내 영혼"] },
-  { p:23, img:"img/pg23.jpg", t:["쌀라맛 쌀라맛 (Salamat)"] },
-  { p:24, img:"img/pg24.jpg", t:["마할 나 마할 끼따 빵이노온 (Mahal na Mahal kita Panginoon)"], score:true }
+  { img:"img/sc_haneul.jpg", t:["하나님의 은혜"], score:true },
+  { img:"img/sc_majimak.jpg", t:["마지막 날에"], score:true },
+  { img:"img/sc_juin.jpg", t:["내가 주인 삼은 모든 것 내려놓고"], score:true },
+  { img:"img/s08a.jpg", t:["청산은 깊어 좋아라"] },
+  { img:"img/sc_gang.jpg", t:["내 맘의 강물"], score:true },
+  { img:"img/sc_nal.jpg", t:["날 세우시네","You Raise Me Up"], score:true },
+  { imgs:["img/sc_cheot1.jpg","img/sc_cheot2.jpg"], t:["첫사랑"], score:true },
+  { img:"img/sc_sigan.jpg", t:["시간에 기대어"], score:true },
+  { img:"img/sc_eunhye.jpg", t:["은혜"], score:true },
+  { img:"img/sc_judasi.jpg", t:["주님 다시 오실 때까지"], score:true },
+  { img:"img/sc_onsesang.jpg", t:["온 세상 위하여"], score:true },
+  { img:"img/sc_hamkke.jpg", t:["우리 함께 기도해"], score:true },
+  { img:"img/sc_majung.jpg", t:["마중"], score:true },
+  { img:"img/sc_abeoji.jpg", t:["아버지 당신의 마음이"], score:true },
+  { img:"img/pg18.jpg", t:["피난처 되시는 주 예수"], score:true },
+  { img:"img/sc_gog.jpg", t:["Goodness of God"], score:true },
+  { img:"img/sc_giv.jpg", t:["Give Thanks (거룩하신 하나님)"], score:true },
+  { img:"img/sc_stillk.jpg", t:["Still · 주 품에 품으소서"], score:true },
+  { img:"img/sc_songchuk.jpg", t:["One Thousand Reasons · 송축해 내 영혼"], score:true },
+  { img:"img/sc_salamat.jpg", t:["쌀라맛 쌀라맛 (Salamat)"], score:true },
+  { img:"img/sc_mahal.jpg", t:["마할 나 마할 끼따 빵이노온 (Mahal na Mahal kita Panginoon)"], score:true }
 ];
 
 const VERSES = [

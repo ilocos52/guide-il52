@@ -132,9 +132,9 @@
     if (ka !== kb) return ka ? -1 : 1;           // 한글 제목 먼저, 영문 제목은 뒤에
     return a.t[0].localeCompare(b.t[0], ka ? "ko" : "en");
   });
-  $("#wSongs").innerHTML = `<article class="prayer"><h3>${esc(PRAYER.t)}</h3>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">가나다순 · 누르면 악보·가사가 크게 보여요.</p>` + songsSorted.map((s, i) => `
-    <button class="song" data-src="${s.img}"><div class="no">${i + 1}</div>
-    <div class="ti"><b>${esc(s.t[0])}</b>${s.t.length > 1 ? `<span>${esc(s.t.slice(1).join(" · "))}</span>` : ""}</div>${s.score ? `<span class="sc">악보</span>` : ""}</button>`).join("");
+  $("#wSongs").innerHTML = `<article class="prayer"><h3>${esc(PRAYER.t)}</h3>${PRAYER.lines.map(l => `<p>${esc(l)}</p>`).join("")}</article><p class="note">가나다순 · 누르면 악보가 크게 보여요.</p>` + songsSorted.map((s, i) => `
+    <button class="song" data-song="${i}"><div class="no">${i + 1}</div>
+    <div class="ti"><b>${esc(s.t[0])}</b>${s.t.length > 1 ? `<span>${esc(s.t.slice(1).join(" · "))}</span>` : ""}</div>${s.imgs ? `<span class="sc">${s.imgs.length}장</span>` : s.score ? `<span class="sc">악보</span>` : ""}</button>`).join("");
   const imgList = a => a.map(v => `<button class="imgcard" data-src="${v.img}"><img src="${v.img}" alt="${esc(v.t || v.alt || "")}" loading="lazy">${v.t ? `<figcaption>${esc(v.t)}<span>${v.d || ""}</span></figcaption>` : ""}</button>`).join("");
   $("#wVerses").innerHTML = `<p class="note">누르면 크게 볼 수 있어요.</p>` + imgList(VERSES);
   $("#wTips").innerHTML = `<p class="note">여행 중 알아두면 좋은 상식 모음입니다.</p>` + imgList(TIPS);
@@ -146,17 +146,40 @@
     $("#wTips").hidden = b.dataset.p !== "tips";
   });
 
-  /* ---------- lightbox ---------- */
-  const lb = $("#lb"), lbsc = $("#lbsc"), lbimg = $("#lbimg");
-  function openLb(src) { lbimg.src = src; lbsc.classList.remove("zoom"); lbsc.scrollTo(0, 0); lb.hidden = false; document.body.style.overflow = "hidden"; }
+  /* ---------- lightbox (여러 장은 슬라이드) ---------- */
+  const lb = $("#lb"), lbsc = $("#lbsc"), lbimg = $("#lbimg"), lbn = $("#lbn"), lbp = $("#lbp"), lbnx = $("#lbnx");
+  let slides = [], si = 0;
+  function show() {
+    lbimg.src = slides[si]; lbsc.classList.remove("zoom"); lbsc.scrollTo(0, 0);
+    const m = slides.length > 1;
+    lbn.hidden = lbp.hidden = lbnx.hidden = !m;
+    lbn.textContent = (si + 1) + " / " + slides.length;
+    lbp.disabled = si === 0; lbnx.disabled = si === slides.length - 1;
+  }
+  function openLb(list, i = 0) { slides = list; si = i; show(); lb.hidden = false; document.body.style.overflow = "hidden"; }
   function closeLb() { lb.hidden = true; document.body.style.overflow = ""; }
+  function go(d) { const n = si + d; if (n >= 0 && n < slides.length) { si = n; show(); } }
   document.addEventListener("click", e => {
+    const sg = e.target.closest("[data-song]");
+    if (sg) { const s = songsSorted[+sg.dataset.song]; openLb(s.imgs || [s.img]); return; }
     const z = e.target.closest("[data-src]");
-    if (z) openLb(z.dataset.src);
+    if (z) openLb([z.dataset.src]);
   });
   $("#lbx").addEventListener("click", closeLb);
+  lbp.addEventListener("click", () => go(-1));
+  lbnx.addEventListener("click", () => go(1));
   lbimg.addEventListener("click", () => lbsc.classList.toggle("zoom"));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+  let tx = null;
+  lbsc.addEventListener("touchstart", e => { tx = e.touches.length === 1 && !lbsc.classList.contains("zoom") ? e.touches[0].clientX : null; }, { passive: true });
+  lbsc.addEventListener("touchend", e => {
+    if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeLb();
+    if (!lb.hidden && e.key === "ArrowRight") go(1);
+    if (!lb.hidden && e.key === "ArrowLeft") go(-1);
+  });
 
   /* ---------- toast ---------- */
   let tt;
