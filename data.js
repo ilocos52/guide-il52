@@ -214,9 +214,9 @@ const PHRASES = [
   ]}
 ];
 
-/* 주기도문 — 책자 p.21 (성경 본문, 글로 수록) */
+/* 주기도문 (성경 본문, 글로 수록) */
 const PRAYER = {
-  p:21, t:"주기도문", sub:"마태복음 6:9–13",
+  t:"주기도문",
   lines:[
     "하늘에 계신 아버지 이름 거룩하사",
     "주님 나라 임하시고",
@@ -234,7 +234,8 @@ const SONGS = [
   { p:7,  img:"img/s07a.jpg", t:["하나님의 은혜"] },
   { p:7,  img:"img/s07b.jpg", t:["마지막 날에"] },
   { p:7,  img:"img/s07c.jpg", t:["내가 주인 삼은 모든 것 내려놓고"] },
-  { p:8,  img:"img/pg08.jpg", t:["청산은 깊어 좋아라","내 맘의 강물"] },
+  { p:8,  img:"img/s08a.jpg", t:["청산은 깊어 좋아라"] },
+  { p:8,  img:"img/s08b.jpg", t:["내 맘의 강물"] },
   { p:9,  img:"img/s09a.jpg", t:["You raise me up"] },
   { p:9,  img:"img/s09b.jpg", t:["첫사랑"] },
   { p:11, img:"img/s11a.jpg", t:["그 시간에 기댄 우리"] },
